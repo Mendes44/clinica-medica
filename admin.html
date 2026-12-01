@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#087f8c">
+    <link rel="icon" href="assents/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="css/estilo-geral.css"><link rel="stylesheet" href="css/estilo-admin.css"><script src="js/admin.js" defer></script>
+    <title>Painel administrativo | Clínica Life</title>
+</head>
+<body class="admin-body">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <main id="conteudo">
+        <!-- Login exclusivamente demonstrativo; o README explica a migração para Supabase Auth. -->
+        <section class="login-admin" id="tela-login"><div class="login-card"><a href="index.html"><img src="assents/logo.svg" alt="Clínica Médica Life" width="190" height="54"></a><p class="destaque">Área interna</p><h1>Acesse o painel</h1><p>Use a credencial demonstrativa para apresentar o fluxo ao cliente.</p><form id="form-login"><label for="senha-admin">Senha de demonstração</label><input id="senha-admin" type="password" autocomplete="current-password" required><button class="botao" type="submit">Entrar no painel</button><div class="login-dica"><strong>Para testar:</strong> admin123</div><p class="erro-login" role="alert"></p></form><a class="voltar-site" href="index.html">Voltar ao site</a></div></section>
+
+        <section class="painel-admin" id="painel-admin" hidden>
+            <aside class="admin-sidebar"><img src="assents/logo-clara.svg" alt="Clínica Médica Life" width="176" height="50"><nav aria-label="Menu administrativo"><a class="ativo" href="#visao-geral">Visão geral</a><a href="#indicadores">Indicadores</a><a href="#agendamentos">Agendamentos</a></nav><div><span>Administrador demo</span><button id="sair-admin" type="button">Sair</button></div></aside>
+            <div class="admin-conteudo">
+                <header class="admin-topo" id="visao-geral"><div><p class="destaque">Painel administrativo</p><h1>Central de agendamentos</h1><p>Agenda, indicadores e contato com os pacientes em um só lugar.</p></div><div class="topo-acoes"><button class="botao botao-secundario-admin" id="exportar-csv" type="button">Exportar CSV</button><a class="botao" href="agendamento.html">Novo agendamento</a></div></header>
+                <div class="aviso-demo"><strong>Modo demonstração:</strong> os dados ficam somente neste navegador. Não use dados reais de pacientes.</div>
+
+                <!-- Cartões operacionais recalculados sempre que um status muda. -->
+                <section class="metricas" aria-label="Resumo dos agendamentos"><article><span>Total</span><strong id="metrica-total">0</strong><small>agendamentos</small></article><article><span>Hoje</span><strong id="metrica-hoje">0</strong><small>na agenda</small></article><article><span>Confirmados</span><strong id="metrica-confirmados">0</strong><small>atendimentos</small></article><article><span>Taxa de conclusão</span><strong id="metrica-taxa">0%</strong><small>comparecimento</small></article></section>
+
+                <!-- Visão CRM: os atendimentos mais próximos aparecem antes dos relatórios. -->
+                <section class="admin-card proximos-card" aria-labelledby="titulo-proximos"><div class="card-titulo"><div><p class="destaque">Próximos da fila</p><h2 id="titulo-proximos">Atendimentos prioritários</h2><p>Pacientes que precisam de atenção agora.</p></div><a href="#agendamentos">Ver agenda completa</a></div><div class="proximos-grid" id="proximos-agendamentos"></div></section>
+
+                <!-- Fila automática: mostra consultas do dia seguinte que ainda precisam de resposta. -->
+                <section class="admin-card confirmacoes-card" aria-labelledby="titulo-confirmacoes"><div class="card-titulo"><div><p class="destaque">Lembrete de véspera</p><h2 id="titulo-confirmacoes">Confirmações de presença</h2><p>Consultas de amanhã aguardando resposta do paciente.</p></div><span class="contador-fila" id="contador-confirmacoes">0 pendentes</span></div><div class="confirmacoes-lista" id="lista-confirmacoes"></div></section>
+
+                <!-- Gráficos em HTML/CSS, responsivos e acessíveis sem biblioteca externa. -->
+                <section class="dashboard-grid" id="indicadores">
+                    <article class="admin-card"><div class="card-titulo"><div><h2>Situação dos pacientes</h2><p>Distribuição atual da agenda</p></div></div><div class="grafico-barras" id="grafico-status" aria-label="Gráfico por situação"></div></article>
+                    <article class="admin-card"><div class="card-titulo"><div><h2>Cancelamentos</h2><p>Origem dos cancelamentos</p></div></div><div class="cancelamento-resumo"><div><strong id="cancelados-cliente">0</strong><span>pelo cliente</span></div><div><strong id="cancelados-clinica">0</strong><span>pela clínica</span></div></div><div class="barra-comparativa"><span id="barra-cliente"></span><span id="barra-clinica"></span></div></article>
+                </section>
+
+                <section class="admin-card" id="agendamentos">
+                    <div class="admin-card-topo"><div><h2>Agenda de pacientes</h2><p>Contate, confirme e acompanhe cada atendimento.</p></div><button class="botao botao-secundario-admin" id="criar-dados-demo" type="button">Carregar exemplos</button></div>
+                    <div class="filtros"><div><label for="busca-admin">Buscar</label><input id="busca-admin" type="search" placeholder="Nome, protocolo ou profissional"></div><div><label for="filtro-status">Status</label><select id="filtro-status"><option value="">Todos</option><option>Confirmado</option><option>Pendente</option><option>Concluído</option><option>Cancelado</option><option>Não compareceu</option></select></div><div><label for="filtro-data">Data</label><input id="filtro-data" type="date"></div></div>
+                    <div class="tabela-scroll"><table><thead><tr><th>Paciente</th><th>Atendimento</th><th>Data</th><th>Contato rápido</th><th>Presença</th><th>Status</th></tr></thead><tbody id="lista-agendamentos"></tbody></table></div>
+                    <div class="estado-vazio" id="estado-vazio" hidden><strong>Nenhum agendamento encontrado</strong><p>Crie um agendamento pelo site ou carregue os exemplos demonstrativos.</p></div>
+                </section>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

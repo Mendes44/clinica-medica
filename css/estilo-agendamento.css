@@ -1,34 +1,71 @@
-/* Área central de conversão com largura limitada para reduzir esforço de leitura. */
-.agendamento-layout { max-width: 830px; }
-.abas { display: grid; grid-template-columns: 1fr 1fr; padding: .3rem; margin-bottom: 1.3rem; background: var(--primaria-clara); border-radius: 12px; }
-.abas button { min-height: 48px; border: 0; border-radius: 9px; color: var(--texto-suave); background: transparent; font-weight: 800; cursor: pointer; }
+/* Área de conversão centralizada para reduzir esforço de leitura. */
+.agendamento-layout { max-width: 880px; }
+.abas { display: grid; grid-template-columns: 1fr 1fr; padding: .35rem; margin-bottom: 1.3rem; background: var(--primaria-clara); border-radius: 14px; }
+.abas[hidden] { display: none; }
+.abas button { min-height: 50px; padding: .6rem; border: 0; border-radius: 10px; color: var(--texto-suave); background: transparent; font-weight: 800; cursor: pointer; }
 .abas button[aria-selected="true"] { color: var(--primaria-escura); background: var(--branco); box-shadow: 0 3px 12px rgba(17,66,72,.1); }
 .painel-formulario { padding: clamp(1.3rem, 4vw, 2.8rem); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra); }
 .form-intro { margin-bottom: 1.8rem; }
 .form-intro p { color: var(--texto-suave); }
+.etapa-indicador { display: inline-block; margin-bottom: .7rem; padding: .3rem .7rem; border-radius: 999px; color: var(--primaria-escura); background: var(--primaria-clara); font-size: .82rem; font-weight: 800; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
 .campo { display: flex; flex-direction: column; gap: .35rem; }
 .campo-largo { grid-column: 1 / -1; }
-.campo label { font-weight: 700; }
-.campo small { color: var(--texto-suave); }
-.campo input, .campo select { width: 100%; min-height: 48px; padding: .7rem .8rem; border: 1px solid #aabfc2; border-radius: 8px; color: var(--texto); background: var(--branco); }
-.campo input[aria-invalid="true"], .campo select[aria-invalid="true"] { border-color: #b42318; background: #fff8f7; }
+.campo label, fieldset legend { font-weight: 700; }
+.rotulo-campo { font-weight: 700; }
+.campo small { color: var(--texto-suave); font-size: .86rem; }
+.campo input, .campo select { width: 100%; min-height: 50px; padding: .72rem .85rem; border: 1px solid #aabfc2; border-radius: 9px; color: var(--texto); background: var(--branco); }
+.campo select { appearance: none; padding-right: 2.5rem; background-image: linear-gradient(45deg, transparent 50%, var(--primaria) 50%), linear-gradient(135deg, var(--primaria) 50%, transparent 50%); background-position: calc(100% - 18px) 21px, calc(100% - 12px) 21px; background-size: 6px 6px; background-repeat: no-repeat; }
+.campo input:disabled, .campo select:disabled { color: #74878b; background-color: #f1f5f5; cursor: not-allowed; }
+.campo input[aria-invalid="true"], .campo select[aria-invalid="true"] { border-color: #b42318; background-color: #fff8f7; }
+/* Horários como cartões facilitam comparação e toque em telas pequenas. */
+.campo-horarios { grid-column: 1 / -1; }
+.horarios-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: .65rem; min-height: 48px; }
+.horarios-grade p { grid-column: 1 / -1; margin: 0; padding: .8rem; border-radius: 9px; color: var(--texto-suave); background: var(--fundo); }
+.horario-botao { min-height: 52px; padding: .65rem; border: 1px solid #aabfc2; border-radius: 10px; color: var(--texto); background: var(--branco); font-weight: 800; cursor: pointer; }
+.horario-botao:hover { border-color: var(--primaria); background: var(--primaria-clara); }
+.horario-botao.selecionado { border-color: var(--primaria); color: var(--branco); background: var(--primaria); box-shadow: 0 0 0 3px rgba(8,127,140,.15); }
 .checkbox { display: grid; grid-template-columns: auto 1fr; align-items: start; }
 .checkbox input { width: 20px; min-height: 20px; margin-top: .2rem; }
 .checkbox label { font-weight: 400; }
 .checkbox a { color: var(--primaria-escura); }
 .campo-armadilha { position: absolute; left: -9999px; }
+.resumo-agenda { display: flex; align-items: flex-start; flex-direction: column; margin: 1.5rem 0; padding: 1rem 1.1rem; border-left: 4px solid var(--primaria); border-radius: 8px; background: var(--primaria-clara); }
+.resumo-agenda span { color: var(--texto-suave); }
+.dados-paciente { padding: 1.3rem; border: 1px solid var(--borda); border-radius: 12px; }
+.dados-paciente legend { padding-inline: .5rem; }
 .aviso-seguranca { margin: 1.3rem 0; padding: .8rem 1rem; color: #72500c; background: #fff7e5; border-radius: 8px; font-size: .9rem; }
-.mensagem-form { display: none; margin-top: 1rem; padding: .8rem 1rem; border-radius: 8px; }
+.mensagem-form { display: none; margin-top: 1rem; padding: 1rem; border-radius: 8px; font-weight: 700; }
 .mensagem-form.ativa { display: block; }
 .mensagem-form.sucesso { color: #115d39; background: #e9f8ef; }
 .mensagem-form.erro { color: #912018; background: #fff0ef; }
-/* Separa a ação dos campos, especialmente no painel de consulta. */
 .form-grid + .botao { margin-top: 1.5rem; }
-
-@media (max-width: 600px) {
-    .form-grid { grid-template-columns: 1fr; }
-    .campo-largo { grid-column: auto; }
-    .abas button { padding: .5rem; font-size: .88rem; }
-    .painel-formulario .botao { width: 100%; }
-}
+.resultado-consulta { margin-top: 1.5rem; padding: 1.3rem; border: 1px solid var(--borda); border-radius: 12px; background: var(--fundo); }
+.resultado-consulta h3 { margin-top: .8rem; }
+.resultado-consulta p { margin-bottom: .35rem; }
+.acoes-cliente { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+.acoes-cliente a, .acoes-cliente button, .botao-link { min-height: 44px; padding: .6rem .9rem; border: 1px solid var(--borda); border-radius: 9px; color: var(--primaria-escura); background: var(--branco); font-weight: 700; text-decoration: none; cursor: pointer; }
+.acoes-cliente a:hover, .acoes-cliente button:hover { border-color: var(--primaria); background: var(--primaria-clara); }
+.acoes-cliente .acao-cancelar { color: #912018; }
+.confirmacao-presenca { width: 100%; margin-top: 1rem; padding: 1rem; border: 1px solid var(--borda); border-radius: 12px; background: var(--primaria-clara); }
+.confirmacao-presenca strong, .confirmacao-presenca span { display: block; }.confirmacao-presenca span { margin-top: .2rem; color: var(--texto-suave); }
+.confirmacao-presenca .grupo-acoes { margin-top: .8rem; }.confirmacao-presenca button { min-height: 44px; padding: .6rem .9rem; border: 1px solid var(--primaria); border-radius: 9px; color: var(--primaria-escura); background: var(--branco); font-weight: 800; cursor: pointer; }.confirmacao-presenca button:first-child { color: var(--branco); background: var(--primaria); }
+.painel-remarcar { margin-top: 1rem; padding: 1.2rem; border: 1px solid var(--borda); border-radius: 12px; background: var(--fundo); }
+.grupo-acoes { display: flex; align-items: center; gap: .7rem; margin-top: 1rem; }
+.botao-link { border: 0; background: transparent; }
+.status { display: inline-flex; padding: .25rem .65rem; border-radius: 999px; font-size: .84rem; font-weight: 800; }
+.status-confirmado { color: #115d39; background: #dff5e8; }
+.status-pendente { color: #72500c; background: #fff0c7; }
+.status-cancelado { color: #912018; background: #ffe3e1; }
+.status-concluído { color: #3155a6; background: #e5ecff; }
+/* Confirmação final: substitui o formulário e concentra as próximas ações. */
+.tela-sucesso[hidden] { display: none; }
+.tela-sucesso { padding: clamp(1.5rem, 5vw, 3.5rem); border: 1px solid var(--borda); border-radius: 22px; background: var(--branco); box-shadow: var(--sombra); text-align: center; }
+.sucesso-icone { display: grid; width: 70px; height: 70px; place-items: center; margin: 0 auto 1.2rem; border-radius: 50%; color: var(--branco); background: var(--primaria); font-size: 2rem; font-weight: 900; }
+.tela-sucesso > p:not(.destaque) { max-width: 650px; margin-inline: auto; color: var(--texto-suave); }
+.protocolo-card { max-width: 520px; display: grid; gap: .35rem; margin: 1.7rem auto; padding: 1.3rem; border: 2px dashed var(--primaria); border-radius: 14px; background: var(--primaria-clara); }
+.protocolo-card span { color: var(--texto-suave); font-weight: 700; }.protocolo-card strong { color: var(--primaria-escura); font-size: clamp(1.7rem, 6vw, 2.5rem); letter-spacing: .06em; }.protocolo-card button { justify-self: center; padding: .5rem .85rem; border: 1px solid var(--primaria); border-radius: 8px; color: var(--primaria-escura); background: var(--branco); font-weight: 800; cursor: pointer; }.protocolo-card small { min-height: 1.3rem; color: #115d39; }
+.sucesso-resumo { max-width: 650px; display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; margin: 0 auto 1.5rem; text-align: left; }.sucesso-resumo div { padding: .85rem 1rem; border-radius: 10px; background: var(--fundo); }.sucesso-resumo span, .sucesso-resumo strong { display: block; }.sucesso-resumo span { color: var(--texto-suave); font-size: .85rem; }
+.sucesso-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 700px; margin-inline: auto; }.botao-contorno { color: var(--primaria-escura); background: var(--branco); }.botao-whatsapp { border-color: #168a4a; background: #168a4a; }.sucesso-rodape { display: flex; justify-content: center; gap: 1.2rem; margin-top: 1.7rem; }.sucesso-rodape a { align-self: center; color: var(--primaria-escura); font-weight: 700; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } .campo-largo { grid-column: auto; } .abas button { font-size: .9rem; } .painel-formulario .botao { width: 100%; } .dados-paciente { padding: 1rem; } }
+@media (max-width: 600px) { .sucesso-resumo, .sucesso-acoes { grid-template-columns: 1fr; }.sucesso-rodape { flex-direction: column; }.sucesso-acoes .botao { width: 100%; } }

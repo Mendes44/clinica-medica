@@ -2,5 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /admin.html
 
 Sitemap: https://www.clinicalife.com.br/sitemap.xml

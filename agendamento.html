@@ -1,174 +1,78 @@
-<!DOCTYPE html><html lang="pt-BR"><head>
-        <!-- Página de conversão: preparada para receber tráfego orgânico e anúncios. -->
-        <meta charset="UTF-8"><meta name="viewport"
-            content="width=device-width, initial-scale=1.0"><meta
-            name="description"
-            content="Solicite ou consulte seu agendamento na Clínica Médica Life, em Belo Horizonte."><meta
-            name="robots" content="index, follow"><meta name="theme-color"
-            content="#087f8c">
-        <link rel="canonical"
-            href="https://www.clinicalife.com.br/agendamento.html"><link
-            rel="icon" href="assents/logo.svg" type="image/svg+xml"><link
-            rel="stylesheet" href="css/estilo-geral.css"><link rel="stylesheet"
-            href="css/estilo-agendamento.css"><script src="js/site.js"
-            defer></script><script src="js/agendamento.js"
-            defer></script><title>Agendamento online | Clínica Médica
-            Life</title>
-    </head><body>
-        <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-        <header class="topo"><div class="container topo-conteudo"><a
-                    class="marca" href="index.html"
-                    aria-label="Clínica Life - página inicial"><img
-                        src="assents/logo.svg" alt="Clínica Médica Life"
-                        width="176" height="50"></a><button class="menu-botao"
-                    type="button" aria-expanded="false"
-                    aria-controls="menu-principal"
-                    aria-label="Abrir menu"><span></span><span></span><span></span></button><nav
-                    class="menu" id="menu-principal"
-                    aria-label="Navegação principal"><a
-                        href="index.html">Início</a><a href="index.html#sobre">A
-                        clínica</a><a
-                        href="especialidades.html">Especialidades</a><a
-                        href="index.html#contato">Contato</a><a
-                        aria-current="page" class="botao botao-menu"
-                        href="agendamento.html">Agendar
-                        consulta</a></nav></div></header>
-        <main id="conteudo">
-            <header class="pagina-hero"><div class="container"><p
-                        class="destaque">Agendamento online</p><h1>Seu cuidado
-                        começa aqui</h1><p>Envie uma solicitação ou consulte o
-                        andamento usando o protocolo
-                        recebido.</p></div></header>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- SEO da página de conversão. -->
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agende online consultas de biomedicina, odontologia, fisioterapia e psicologia na Clínica Médica Life."><meta name="robots" content="index, follow"><meta name="theme-color" content="#087f8c">
+    <link rel="canonical" href="https://www.clinicalife.com.br/agendamento.html"><link rel="icon" href="assents/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="css/estilo-geral.css"><link rel="stylesheet" href="css/estilo-agendamento.css"><script src="js/site.js" defer></script><script src="js/agendamento.js" defer></script>
+    <title>Agendamento online | Clínica Médica Life</title>
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <!-- Cabeçalho principal compartilhado com as demais páginas. -->
+    <header class="topo"><div class="container topo-conteudo"><a class="marca" href="index.html" aria-label="Clínica Life - página inicial"><img src="assents/logo.svg" alt="Clínica Médica Life" width="176" height="50"></a><button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu"><span></span><span></span><span></span></button><nav class="menu" id="menu-principal" aria-label="Navegação principal"><a href="index.html">Início</a><a href="index.html#sobre">A clínica</a><a href="especialidades.html">Especialidades</a><a href="index.html#contato">Contato</a><a aria-current="page" class="botao botao-menu" href="agendamento.html">Agendar consulta</a></nav></div></header>
 
-            <section class="secao container agendamento-layout">
-                <div class="abas" role="tablist"
-                    aria-label="Opções de agendamento">
-                    <button id="aba-solicitar" role="tab" aria-selected="true"
-                        aria-controls="painel-solicitar">Solicitar
-                        consulta</button>
-                    <button id="aba-consultar" role="tab" aria-selected="false"
-                        aria-controls="painel-consultar" tabindex="-1">Consultar
-                        solicitação</button>
-                </div>
+    <main id="conteudo">
+        <header class="pagina-hero"><div class="container"><p class="destaque">Agenda online</p><h1>Escolha seu atendimento</h1><p>Consulte a agenda do profissional, escolha um horário livre e receba seu protocolo na hora.</p></div></header>
+        <section class="secao container agendamento-layout">
+            <!-- As abas separam o novo agendamento da consulta de um pedido existente. -->
+            <div class="abas" role="tablist" aria-label="Opções de agendamento"><button id="aba-solicitar" role="tab" aria-selected="true" aria-controls="painel-solicitar">Agendar consulta</button><button id="aba-consultar" role="tab" aria-selected="false" aria-controls="painel-consultar" tabindex="-1">Consultar agendamento</button></div>
 
-                <!-- O formulário não envia enquanto o backend não for configurado. -->
-                <div class="painel-formulario" id="painel-solicitar"
-                    role="tabpanel" aria-labelledby="aba-solicitar">
-                    <div class="form-intro"><h2>Solicite um
-                            horário</h2><p>Preencha apenas os dados necessários.
-                            Nossa equipe entrará em contato para
-                            confirmar.</p></div>
-                    <form id="form-agendamento" data-endpoint novalidate>
-                        <!-- Campo-armadilha invisível ajuda a rejeitar robôs simples no backend. -->
-                        <div class="campo-armadilha" aria-hidden="true"><label
-                                for="website">Não preencha</label><input
-                                id="website" name="website" type="text"
-                                tabindex="-1" autocomplete="off"></div>
-                        <div class="form-grid">
-                            <div class="campo campo-largo"><label
-                                    for="nome">Nome completo</label><input
-                                    id="nome" name="nome" type="text"
-                                    autocomplete="name" minlength="3"
-                                    maxlength="100" required><small>Como devemos
-                                    chamar você?</small></div>
-                            <div class="campo"><label
-                                    for="telefone">Telefone/WhatsApp</label><input
-                                    id="telefone" name="telefone" type="tel"
-                                    autocomplete="tel" inputmode="tel"
-                                    maxlength="16" placeholder="(31) 99999-9999"
-                                    required></div>
-                            <div class="campo"><label
-                                    for="email">E-mail</label><input id="email"
-                                    name="email" type="email"
-                                    autocomplete="email" maxlength="120"
-                                    placeholder="voce@exemplo.com"
-                                    required></div>
-                            <div class="campo"><label
-                                    for="especialidade">Especialidade</label><select
-                                    id="especialidade" name="especialidade"
-                                    required><option
-                                        value>Selecione</option><option
-                                        value="ortopedia">Ortopedia</option><option
-                                        value="pediatria">Pediatria</option><option
-                                        value="geriatria">Geriatria</option><option
-                                        value="psicologia">Psicologia</option><option
-                                        value="fisioterapia">Fisioterapia</option></select></div>
-                            <div class="campo"><label for="periodo">Período
-                                    preferido</label><select id="periodo"
-                                    name="periodo" required><option
-                                        value>Selecione</option><option
-                                        value="manha">Manhã</option><option
-                                        value="tarde">Tarde</option><option
-                                        value="noite">Noite</option></select></div>
-                            <div class="campo campo-largo"><label
-                                    for="data-preferida">Data
-                                    preferida</label><input id="data-preferida"
-                                    name="data_preferida" type="date"
-                                    required><small>A data depende de
-                                    confirmação da equipe.</small></div>
-                            <div class="campo campo-largo checkbox"><input
-                                    id="consentimento" name="consentimento"
-                                    type="checkbox" required><label
-                                    for="consentimento">Concordo com o uso dos
-                                    meus dados para atender esta solicitação,
-                                    conforme a <a href="privacidade.html"
-                                        target="_blank">Política de
-                                        Privacidade</a>.</label></div>
-                        </div>
-                        <p class="aviso-seguranca">Não informe sintomas,
-                            diagnóstico, documentos ou outros dados médicos
-                            neste formulário.</p>
-                        <button class="botao" type="submit">Enviar
-                            solicitação</button>
-                        <div class="mensagem-form" role="status"
-                            aria-live="polite"></div>
-                    </form>
-                </div>
+            <div class="painel-formulario" id="painel-solicitar" role="tabpanel" aria-labelledby="aba-solicitar">
+                <div class="form-intro"><span class="etapa-indicador">Agendamento em tempo real</span><h2>Encontre um horário disponível</h2><p>Escolha a área e o profissional. Os horários ocupados deixam de aparecer automaticamente neste protótipo.</p></div>
+                <form id="form-agendamento" novalidate>
+                    <!-- Honeypot: ajuda a rejeitar robôs simples quando houver backend. -->
+                    <div class="campo-armadilha" aria-hidden="true"><label for="website">Não preencha</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+                    <div class="form-grid">
+                        <div class="campo"><label for="especialidade">Área de atendimento</label><select id="especialidade" name="especialidade" required><option value="">Selecione uma área</option></select></div>
+                        <div class="campo"><label for="profissional">Profissional</label><select id="profissional" name="profissional" required disabled><option value="">Escolha primeiro a área</option></select></div>
+                        <div class="campo"><label for="servico">Consulta, exame ou procedimento</label><select id="servico" name="servico" required disabled><option value="">Escolha primeiro a área</option></select></div>
+                        <div class="campo"><label for="data-preferida">Data da consulta</label><input id="data-preferida" name="data_preferida" type="date" required disabled><small id="ajuda-data">Escolha um profissional para liberar a agenda.</small></div>
+                        <div class="campo campo-horarios"><span class="rotulo-campo">Horários disponíveis</span><input id="horario" name="horario" type="hidden"><div class="horarios-grade" id="horarios-disponiveis" role="group" aria-label="Horários disponíveis"><p>Escolha primeiro a data.</p></div><small>Selecione um dos horários livres.</small></div>
+                    </div>
+                    <div class="resumo-agenda" id="resumo-agenda" aria-live="polite"><strong>Sua escolha</strong><span>Selecione área, profissional, data e horário.</span></div>
+                    <fieldset class="dados-paciente"><legend>Seus dados para confirmação</legend><div class="form-grid">
+                        <div class="campo campo-largo"><label for="nome">Nome completo</label><input id="nome" name="nome" type="text" autocomplete="name" minlength="3" maxlength="100" required></div>
+                        <div class="campo"><label for="telefone">Telefone/WhatsApp</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="(31) 99999-9999" required></div>
+                        <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="voce@exemplo.com" required></div>
+                        <div class="campo campo-largo checkbox"><input id="consentimento" name="consentimento" type="checkbox" required><label for="consentimento">Concordo com o uso dos meus dados para realizar este agendamento, conforme a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</label></div>
+                    </div></fieldset>
+                    <p class="aviso-seguranca">Para sua segurança, não informe sintomas, diagnóstico ou documentos médicos neste formulário.</p>
+                    <button class="botao" type="submit">Confirmar agendamento</button><div class="mensagem-form" role="status" aria-live="polite"></div>
+                </form>
+            </div>
 
-                <!-- Consulta projetada para usar protocolo + telefone, evitando enumeração simples. -->
-                <div class="painel-formulario" id="painel-consultar"
-                    role="tabpanel" aria-labelledby="aba-consultar" hidden>
-                    <div class="form-intro"><h2>Consulte sua
-                            solicitação</h2><p>Informe os dados enviados após a
-                            solicitação. Nunca exibiremos informações médicas
-                            aqui.</p></div>
-                    <form id="form-consulta" data-endpoint novalidate>
-                        <div class="form-grid"><div class="campo"><label
-                                    for="protocolo">Protocolo da
-                                    solicitação</label><input id="protocolo"
-                                    name="protocolo" type="text" maxlength="24"
-                                    placeholder="Ex.: LIFE-A7K9P2"
-                                    autocomplete="off"
-                                    aria-describedby="ajuda-protocolo"
-                                    required><small id="ajuda-protocolo">É o
-                                    código de acompanhamento enviado depois que
-                                    você solicita uma
-                                    consulta.</small></div><div
-                                class="campo"><label
-                                    for="telefone-consulta">Telefone usado na
-                                    solicitação</label><input
-                                    id="telefone-consulta" name="telefone"
-                                    type="tel" inputmode="tel" maxlength="16"
-                                    placeholder="(31) 99999-9999"
-                                    required></div></div>
-                        <button class="botao" type="submit">Buscar
-                            agendamento</button><div class="mensagem-form"
-                            role="status" aria-live="polite"></div>
-                    </form>
+            <!-- Consulta exige protocolo e telefone para reduzir acesso indevido. -->
+            <div class="painel-formulario" id="painel-consultar" role="tabpanel" aria-labelledby="aba-consultar" hidden>
+                <div class="form-intro"><h2>Acompanhe seu agendamento</h2><p>Use o protocolo recebido na confirmação e o mesmo telefone informado no agendamento.</p></div>
+                <form id="form-consulta" novalidate><div class="form-grid">
+                    <div class="campo"><label for="protocolo">Protocolo</label><input id="protocolo" name="protocolo" type="text" maxlength="24" placeholder="Ex.: LIFE-A7K9P2" autocomplete="off" required><small>Código gerado depois da confirmação.</small></div>
+                    <div class="campo"><label for="telefone-consulta">Telefone do agendamento</label><input id="telefone-consulta" name="telefone" type="tel" inputmode="tel" maxlength="16" placeholder="(31) 99999-9999" required></div>
+                </div><button class="botao" type="submit">Consultar</button><div class="mensagem-form" role="status" aria-live="polite"></div><div id="resultado-consulta" class="resultado-consulta" aria-live="polite" hidden></div>
+                    <!-- Autoatendimento liberado somente depois da validação de protocolo + telefone. -->
+                    <div id="acoes-cliente" class="acoes-cliente" hidden></div>
+                    <div id="painel-remarcar" class="painel-remarcar" hidden><h3>Escolha uma nova data</h3><div class="form-grid"><div class="campo"><label for="nova-data">Nova data</label><input id="nova-data" type="date"></div><div class="campo campo-horarios"><span class="rotulo-campo">Novo horário</span><input id="novo-horario" type="hidden"><div class="horarios-grade" id="novos-horarios" role="group" aria-label="Novos horários disponíveis"><p>Escolha primeiro a data.</p></div></div></div><div class="grupo-acoes"><button class="botao" id="confirmar-remarcacao" type="button">Confirmar nova data</button><button class="botao-link" id="fechar-remarcacao" type="button">Voltar</button></div></div>
+                </form>
+            </div>
+
+            <!-- Tela final substitui o formulário sem abrir outra aba do navegador. -->
+            <section class="tela-sucesso" id="tela-sucesso" tabindex="-1" aria-labelledby="titulo-sucesso" hidden>
+                <div class="sucesso-icone" aria-hidden="true">✓</div>
+                <p class="destaque">Agendamento concluído</p>
+                <h2 id="titulo-sucesso">Obrigado! Sua consulta foi agendada.</h2>
+                <p>Salve seu protocolo. Ele será necessário para consultar, confirmar, remarcar ou cancelar o atendimento.</p>
+                <div class="protocolo-card"><span>Seu protocolo</span><strong id="sucesso-protocolo"></strong><button id="copiar-protocolo" type="button">Copiar protocolo</button><small id="retorno-copia" role="status" aria-live="polite"></small></div>
+                <div class="sucesso-resumo" id="sucesso-resumo"></div>
+                <div class="sucesso-acoes">
+                    <a class="botao" id="sucesso-google" target="_blank" rel="noopener">Adicionar ao Google Agenda</a>
+                    <button class="botao botao-contorno" id="sucesso-ics" type="button">Salvar em outro calendário</button>
+                    <a class="botao botao-contorno" id="sucesso-mapa" target="_blank" rel="noopener">Ver rota no mapa</a>
+                    <a class="botao botao-whatsapp" id="sucesso-whatsapp" target="_blank" rel="noopener">Falar com a clínica no WhatsApp</a>
                 </div>
+                <div class="sucesso-rodape"><button class="botao-link" id="novo-agendamento" type="button">Fazer outro agendamento</button><a href="index.html">Voltar ao início</a></div>
             </section>
-        </main>
-        <footer class="rodape"><div class="container rodape-grid"><div><img
-                        src="assents/logo-clara.svg" alt="Clínica Médica Life"
-                        width="176" height="50"><p>Cuidado próximo, humano e
-                        completo.</p></div><div><strong>Navegue</strong><a
-                        href="especialidades.html">Especialidades</a><a
-                        href="agendamento.html">Agendamento</a><a
-                        href="privacidade.html">Privacidade</a></div><div><strong>Contato</strong><a
-                        href="tel:+5531999999999">(31)
-                        99999-9999</a><span>Seg–Sáb,
-                        6h–21h</span></div></div><div
-                class="container rodape-final"><span>© <span data-ano></span>
-                    Clínica Médica Life.</span><span>Site
-                    demonstrativo - Desenvolvido por <strong>Marcos Mendes</strong></span></div></footer>
-    </body></html>
+        </section>
+    </main>
+    <footer class="rodape"><div class="container rodape-grid"><div><img src="assents/logo-clara.svg" alt="Clínica Médica Life" width="176" height="50"><p>Cuidado próximo, humano e completo.</p></div><div><strong>Navegue</strong><a href="especialidades.html">Especialidades</a><a href="agendamento.html">Agendamento</a><a href="privacidade.html">Privacidade</a></div><div><strong>Acesso interno</strong><a href="admin.html">Painel administrativo</a><span>Protótipo demonstrativo</span></div></div><div class="container rodape-final"><span>© <span data-ano></span> Clínica Médica Life.</span><span>Site demonstrativo — Desenvolvido por <strong>Marcos Mendes</strong></span></div></footer>
+</body>
+</html>
